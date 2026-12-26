@@ -1,0 +1,29 @@
+# 28x44, centro da base em 14,34. A boca fica a 20 px (28 unidades)
+canvas 112 176 bg=none
+include "tema.weasel"
+gradient a1 linear 0,0 0,1 box : #080808 #000000
+gradient a2 linear 0,0 0,1 box : #252525 #080808
+gradient a3 linear 0,0 0,1 box : #383838 #252525
+gradient n11 linear -11,0 11,0 : nL #262480@0.15 nF@0.5 #d92480@0.85 nR
+gradient n4 linear -3,0 3,0 : nL nF nR
+def bra f1=ferro f2=ferro f3=ferroC t=ferroC b=#ff9a3c
+  use cil 0,0 r=8 h=3 cf=f1 ct=t
+  use cil 0,-3 r=3 h=10 cf=f2 ct=t
+  use cil 0,-13 r=11 h=7 cf=f3 ct=t
+  ellipse 0,-20 9,6 c=b
+end
+def bra_alt
+  use cil 0,0 r=8 h=3 cf=a1 ct=#080808
+  use cil 0,-3 r=3 h=10 cf=a2 ct=#252525
+  use cil 0,-13 r=11 h=7 cf=a3 ct=#383838
+end
+layer cor
+use bra 56,136 scale=4
+layer nrm
+use bra 56,136 scale=4 f1=n11 f2=n4 f3=n11 t=nU b=nU
+layer alt
+use bra_alt 56,136 scale=4
+layer fun
+use bra 56,136 scale=4 f1=#202020 f2=#0c0c0c f3=#282828 t=#181818 b=#181818
+layer luz
+ellipse 56,56 36,24 c=#ff7a20

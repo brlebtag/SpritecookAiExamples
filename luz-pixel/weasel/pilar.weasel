@@ -1,0 +1,25 @@
+# contraforte da parede: 24x96, frente de 80 px, tampo de 14
+canvas 96 384 bg=none
+include "tema.weasel"
+gradient a0 linear 0,-80 0,0 : #e2e2e2 #000000
+gradient a1 linear 0,-80 0,0 : #e6e6e6 #040404
+def pilar cj=junta ct=pedraC cm=pedraC cn=pedraC cs=pedraE cl=pedra cr=pedraE
+  use caixa 0,0 w=24 h=80 d=14 cf=cj ct=ct
+  repeat i 0..7
+    use laje 0,{-80+i*10} w=24 h=9 cm=cm cn=cn cs=cs cl=cl cr=cr
+  end
+end
+layer cor
+use pilar 0,380 scale=4
+layer nrm
+use pilar 0,380 scale=4 cj=nF ct=nU cm=nF cn=nFU cs=nFD cl=nFL cr=nFR
+def pilarAlt
+  use caixa 0,0 w=24 h=80 d=14 cf=a0 ct=#e2e2e2
+  repeat i 0..7
+    rect 1,{-79+i*10} 22,7 c=a1
+  end
+end
+layer alt
+use pilarAlt 0,380 scale=4
+layer fun
+rect f 0,4 96,376 c=#303030

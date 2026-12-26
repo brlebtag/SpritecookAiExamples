@@ -1,0 +1,24 @@
+# pano preso na parede: 26x50. O pé do canvas fica 14 px acima do chão (altura 20 a 91 unidades)
+canvas 104 200 bg=none
+include "tema.weasel"
+gradient onda linear 0,0 26,0 : nF nFL nF nFR nF nFL nF nFR nF
+gradient altb linear 0,0 0,50 : #cccccc #3e3e3e
+def pano cp=pano cb=ouro
+  shape p c=cp : 1,2! 25,2! 25,48! 13,40! 1,48!
+  rect vara 0,0 26,2 c=cb
+end
+def emblema
+  rect a 1,2 2,43 c=panoE
+  rect b 23,2 2,43 c=panoE
+  shape l c=ouro : 13,10! 19,18! 13,30! 7,18!
+  shape l2 c=pano : 13,14! 16,18! 13,25! 10,18!
+end
+layer cor
+use pano 0,0 scale=4
+use emblema 0,0 scale=4
+layer nrm
+use pano 0,0 scale=4 cp=onda cb=nFU
+layer alt
+use pano 0,0 scale=4 cp=altb cb=altb
+layer fun
+use pano 0,0 scale=4 cp=#0c0c0c cb=#0c0c0c

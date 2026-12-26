@@ -1,0 +1,46 @@
+canvas 1920 1080 bg=none
+include "tema.weasel"
+def pisoCor
+  rect f 0,0 480,270 c=junta
+  repeat l 0..12
+    repeat k 0..20
+      use laje {k*24-12*(l-2*floor(l/2))+0.0},{80+l*16} w=23 h=15 cm=pedra cn=pedraC cs=pedraE cl=pedra cr=pedraE
+      rect {k*24-12*(l-2*floor(l/2))},{80+l*16} 23,15 c=pedraE opacity={rand(l*31+k)*0.6}
+      rect {k*24-12*(l-2*floor(l/2))+3+floor(rand(l*7+k*3)*15)},{82+l*16+floor(rand(l*5+k*11)*9)} 2,1 c=junta
+      rect {k*24-12*(l-2*floor(l/2))+3+floor(rand(l*17+k*5)*15)},{82+l*16+floor(rand(l*3+k*13)*9)} 1,1 c=pedraC
+    end
+  end
+  repeat i 0..70
+    rect {floor(rand(i+500)*478)},{86+floor(rand(i+700)*180)} {2+floor(rand(i+40)*4)},2 c=musgo opacity=0.8
+  end
+end
+def pisoNrm
+  rect f 0,0 480,270 c=nU
+  repeat l 0..12
+    repeat k 0..20
+      use laje {k*24-12*(l-2*floor(l/2))},{80+l*16} w=23 h=15 cm=nU cn=nUN cs=nUS cl=nUL cr=nUR
+      rect {k*24-12*(l-2*floor(l/2))+3+floor(rand(l*7+k*3)*15)},{82+l*16+floor(rand(l*5+k*11)*9)} 2,1 c=nUN
+      rect {k*24-12*(l-2*floor(l/2))+3+floor(rand(l*17+k*5)*15)},{82+l*16+floor(rand(l*3+k*13)*9)} 1,1 c=nUS
+    end
+  end
+  repeat i 0..70
+    rect {floor(rand(i+500)*478)},{86+floor(rand(i+700)*180)} {2+floor(rand(i+40)*4)},2 c=nUL
+  end
+end
+def pisoAlt
+  rect f 0,0 480,270 c=zero
+  repeat l 0..12
+    repeat k 0..20
+      rect {k*24-12*(l-2*floor(l/2))},{80+l*16} 23,15 c=#040404
+      rect {k*24-12*(l-2*floor(l/2))+1},{81+l*16} 21,13 c=#ffffff opacity={0.012+rand(l*31+k)*0.022}
+    end
+  end
+end
+layer cor
+use pisoCor 0,0 scale=4
+layer nrm
+use pisoNrm 0,0 scale=4
+layer alt
+use pisoAlt 0,0 scale=4
+layer fun
+rect f 0,0 1920,1080 c=#101010

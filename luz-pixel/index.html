@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Pixel art com luz 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0a10;color:#d8d3e0;font:14px/1.4 system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden}
+canvas{image-rendering:pixelated;cursor:none;display:block;touch-action:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px}
+button{font:inherit;color:inherit;background:#1c1926;border:1px solid #37324a;border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:#2a2538}button:focus-visible{outline:2px solid #ffb35c;outline-offset:2px}
+button[aria-pressed=true]{background:#ffb35c;border-color:#ffb35c;color:#1a1208}
+.sep{width:12px}p{margin:0;padding:0 12px;color:#948da6;text-align:center}
+</style></head><body>
+<canvas id="tela" width="480" height="270" aria-label="Cena em pixel art iluminada em tempo real"></canvas>
+<nav id="modos"></nav>
+<p id="dica">Mouse: tocha · roda: altura da tocha · clique: deixa uma luz · WASD ou setas: anda <span id="fps"></span></p>
+<script src="web/mapas.js"></script><script src="web/motor.js"></script></body></html>

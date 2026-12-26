@@ -1,0 +1,42 @@
+# 32x96: base, fuste e capitel. O centro da base fica em 16,84
+canvas 128 384 bg=none
+include "tema.weasel"
+gradient cb linear 0,0 0,1 box : #111111 #000000
+gradient cf linear 0,0 0,1 box : #bbbbbb #111111
+gradient cc linear 0,0 0,1 box : #cccccc #bbbbbb
+gradient n14 linear -14,0 14,0 : nL #262480@0.15 nF@0.5 #d92480@0.85 nR
+gradient n10 linear -10,0 10,0 : nL #262480@0.15 nF@0.5 #d92480@0.85 nR
+def coluna f1=pedraC f2=pedra f3=pedraC t=pedraC
+  use cil 0,0 r=14 h=6 cf=f1 ct=t
+  use cil 0,-6 r=10 h=60 cf=f2 ct=t
+  use cil 0,-66 r=14 h=6 cf=f3 ct=t
+end
+def juntas c1=junta
+  repeat i 0..3
+    stroke w=1 c=c1 : -10,{-54+i*13} -7,{-49+i*13} 0,{-47+i*13} 7,{-49+i*13} 10,{-54+i*13}
+  end
+end
+def manchas
+  repeat i 0..16
+    rect {-8+floor(rand(i)*14)},{-54+floor(rand(i+50)*52)} {1+floor(rand(i+9)*3)},1 c=pedraE
+  end
+  rect 4,-18 4,3 c=musgo
+  rect -7,-6 5,3 c=musgo
+end
+layer cor
+use coluna 64,336 scale=4
+use juntas 64,336 scale=4
+use manchas 64,336 scale=4
+layer nrm
+use coluna 64,336 scale=4 f1=n14 f2=n10 f3=n14 t=nU
+use juntas 64,336 scale=4 c1=nFU
+layer alt
+# cada tampo tem a sua altura, por isso as três peças vão uma a uma
+def colunaAlt
+  use cil 0,0 r=14 h=6 cf=cb ct=#111111
+  use cil 0,-6 r=10 h=60 cf=cf ct=#bbbbbb
+  use cil 0,-66 r=14 h=6 cf=cc ct=#cccccc
+end
+use colunaAlt 64,336 scale=4
+layer fun
+use coluna 64,336 scale=4 f1=#383838 f2=#282828 f3=#383838 t=#202020

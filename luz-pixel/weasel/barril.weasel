@@ -1,0 +1,36 @@
+# 28x44, centro da base em 14,34
+canvas 112 176 bg=none
+include "tema.weasel"
+gradient b1 linear 0,0 0,1 box : #131313 #000000
+gradient b2 linear 0,0 0,1 box : #333333 #131313
+gradient b3 linear 0,0 0,1 box : #444444 #333333
+gradient n12 linear -12,0 12,0 : nL #262480@0.15 nF@0.5 #d92480@0.85 nR
+def barril f=mad t=madE
+  use cil 0,0 r=10.5 h=7 cf=f ct=t
+  use cil 0,-7 r=12 h=11 cf=f ct=t
+  use cil 0,-18 r=10.5 h=6 cf=f ct=t
+end
+def b_alt
+  use cil 0,0 r=10.5 h=7 cf=b1 ct=#131313
+  use cil 0,-7 r=12 h=11 cf=b2 ct=#333333
+  use cil 0,-18 r=10.5 h=6 cf=b3 ct=#3c3c3c
+end
+def aros
+  use cil 0,-5 r=11.5 h=2 cf=ferroC ct=ferro
+  use cil 0,-7 r=12 h=11 cf=mad ct=madE
+  use cil 0,-17 r=12 h=2 cf=ferroC ct=ferro
+  use cil 0,-19 r=10.5 h=5 cf=mad ct=madC
+  ellipse 0,-24 8.6,5.6 c=madE
+  repeat i 0..3
+    rect {-8+i*5},{-13+floor(4*sqrt(1-((i*5-8)/12)*((i*5-8)/12)))} 1,14 c=madE
+  end
+end
+layer cor
+use barril 56,136 scale=4
+use aros 56,136 scale=4
+layer nrm
+use barril 56,136 scale=4 f=n12 t=nU
+layer alt
+use b_alt 56,136 scale=4
+layer fun
+use barril 56,136 scale=4 f=#2c2c2c t=#181818

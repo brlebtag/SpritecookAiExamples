@@ -1,0 +1,35 @@
+# 28x40: frente de 20 px, tampo de 20
+canvas 112 160 bg=none
+include "tema.weasel"
+gradient h0 linear 0,-20 0,0 : #353535 #000000
+gradient h1 linear 0,-20 0,0 : #3b3b3b #060606
+gradient dt linear 0,-40 0,-20 : #040404 #383838
+def cx f=mad t=madC j=madE mf=madC mt=madC ms=madE ml=madC mr=madE jn=madE
+  use caixa 0,0 w=28 h=20 d=20 cf=f ct=t
+  repeat i 0..3
+    rect {5+i*6},-17 1,14 c=j
+    rect 0,{-36+i*5} 28,1 c=jn
+  end
+  use laje 0,-20 w=28 h=4 cm=mf cn=mt cs=ms cl=ml cr=mr
+  use laje 0,-4 w=28 h=4 cm=mf cn=mt cs=ms cl=ml cr=mr
+  use laje 0,-20 w=4 h=20 cm=mf cn=mt cs=ms cl=ml cr=mr
+  use laje 24,-20 w=4 h=20 cm=mf cn=mt cs=ms cl=ml cr=mr
+end
+layer cor
+use cx 0,160 scale=4
+layer nrm
+use cx 0,160 scale=4 f=nF t=nU j=nFR mf=nF mt=nFU ms=nFD ml=nFL mr=nFR jn=nUS
+def cxAlt
+  use caixa 0,0 w=28 h=20 d=20 cf=h0 ct=#3a3a3a
+  repeat i 0..3
+    rect 0,{-36+i*5} 28,1 c=#363636
+  end
+  rect 0,-20 28,4 c=h1
+  rect 0,-4 28,4 c=h1
+  rect 0,-20 4,20 c=h1
+  rect 24,-20 4,20 c=h1
+end
+layer alt
+use cxAlt 0,160 scale=4
+layer fun
+use caixa 0,160 scale=4 w=28 h=20 d=20 cf=#383838 ct=dt

@@ -1,0 +1,35 @@
+# 480x86: tampo de 14 px, frente de 72 px (altura 102 unidades)
+canvas 1920 344 bg=none
+include "tema.weasel"
+gradient g0 linear 0,14 0,86 : #c6c6c6 #000000
+gradient g1 linear 0,14 0,86 : #cacaca #040404
+gradient g2 linear 0,14 0,86 : #cecece #080808
+def muro cj=junta ct=pedraC cm=pedra cn=pedraC cs=pedraE cl=pedra cr=pedra cx=pedraE ox=0.45
+  rect j 0,14 480,72 c=cj
+  rect t 0,0 480,14 c=ct
+  repeat l 0..7
+    repeat k 0..24
+      use laje {k*20-10*(l-2*floor(l/2))},{14+l*9} w=19 h=8 cm=cm cn=cn cs=cs cl=cl cr=cr
+      rect {k*20-10*(l-2*floor(l/2))+1},{15+l*9} 17,6 c=cx opacity={ox*rand(l*37+k)}
+    end
+  end
+end
+# a altura vai direto, sem o laje: o degradê usa as coordenadas do def onde a forma está
+def muroAlt
+  rect j 0,14 480,72 c=g0
+  rect t 0,0 480,14 c=#c6c6c6
+  repeat l 0..7
+    repeat k 0..24
+      rect {k*20-10*(l-2*floor(l/2))+1},{15+l*9} 17,6 c=g1
+      rect {k*20-10*(l-2*floor(l/2))+1},{15+l*9} 17,6 c=g2 opacity={floor(rand(l*37+k)+0.5)}
+    end
+  end
+end
+layer cor
+use muro 0,0 scale=4
+layer nrm
+use muro 0,0 scale=4 cj=nF ct=nU cm=nF cn=nFU cs=nFD cl=nFL cr=nFR ox=0
+layer alt
+use muroAlt 0,0 scale=4
+layer fun
+rect f 0,0 1920,344 c=#404040

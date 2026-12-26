@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Vila viva</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#1b1a2b;color:#e4dff0;font:14px/1.4 system-ui,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 0}
+canvas{image-rendering:pixelated;display:block;touch-action:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px}
+button{font:inherit;color:inherit;background:#2c2a44;border:1px solid #4a4770;border-radius:4px;padding:6px 12px;cursor:pointer}button:hover{background:#393659}
+:focus-visible{outline:2px solid #ffd878;outline-offset:2px}button[aria-pressed=true]{background:#ffd878;border-color:#ffd878;color:#2a2438}
+p{margin:0;padding:0 12px;color:#a29dbd;text-align:center}
+</style></head><body><canvas id="tela" width="320" height="180" aria-label="Rua de uma vila em pixel art que reage ao jogador"></canvas>
+<nav id="reacoes" aria-label="Reações"></nav><nav id="modos" aria-label="Jogo"></nav>
+<p>WASD ou setas: anda · segurar o clique: anda até lá · cada botão liga ou desliga uma reação</p>
+<script src="arte.js"></script><script src="reacoes.js"></script><script src="jogo.js"></script></body></html>

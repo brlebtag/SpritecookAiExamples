@@ -37,15 +37,18 @@ const tela2 = im => { const c = cria2(im.w, im.h); c.g.putImageData(new ImageDat
 const pinta = (g, cor, x, y, w = 1, h = 1) => { g.fillStyle = cor; g.fillRect(Math.round(x), Math.round(y), w, h); };
 const quadro = (g, im, cw, ch, c, l, x, y, vira) => { x = Math.round(x); y = Math.round(y); if (vira) { g.save(); g.translate(x + cw, y); g.scale(-1, 1); g.drawImage(im, c * cw, l * ch, cw, ch, 0, 0, cw, ch); g.restore(); } else g.drawImage(im, c * cw, l * ch, cw, ch, x, y, cw, ch); };
 const ladrilha = (g, im, x, y, w, h) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); for (let j = y; j < y + h; j += im.height) for (let i = x; i < x + w; i += im.width) g.drawImage(im, i, j); g.restore(); };
-const heroiLado = (g, x, pe, c, l, vira) => quadro(g, arte.heroi_lado, 48, 40, c, l, x - 24, pe - 38, vira); // x no meio, pe na linha do chão
+const heroiLado = (g, x, pe, c, l, vira) => quadro(g, arte.heroi_lado, 48, 40, c, l, x - 24, pe - 36, vira); // x no meio, pe na linha do chão
 const heroiCima = (g, x, y, dir, q) => g.drawImage(arte['vila/heroi'], dir * 48, q * 48, 48, 48, Math.round(x) - 24, Math.round(y) - 36, 48, 48);
+const chaves = (nomes, alvo, liga, desliga) => nomes.map(([n, ...ks]) => [n, Object.defineProperty({}, 'v', { enumerable: true, get: () => ks.every(k => alvo[k] === liga[k]), set: v => ks.forEach(k => alvo[k] = (v ? liga : desliga)[k]) }), 'v']);
+const camada = (g, i, x, W = 320) => { x = -(((Math.round(x) % 320) + 320) % 320); for (; x < W; x += 320) g.drawImage(arte.camadas, 0, i * 180, 320, 180, x, 0, 320, 180); };
+const fundo = (g, cam = 0, W = 320) => [.03, .1, .13, .27, .38].forEach((v, i) => camada(g, i, cam * v, W));
 const texto = (g, t, x, y, cor = '#fff', tam = 8, al = 'left') => { g.font = `${tam}px monospace`; g.textAlign = al; g.fillStyle = cor; g.fillText(t, x, y); };
 const recolhe = () => { for (const b of $('controles').querySelectorAll('[data-v]')) b._pinta(); };
 function abre(id) {
   const d = demos.find(d => d.id === id) || demos[0]; atual = d; $('erro').textContent = ''; $('nome').textContent = d.nome; $('texto').textContent = d.texto || ''; $('dica').textContent = d.dica || ''; history.replaceState?.(null, '', '#' + d.id);
   for (const b of $('lista').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.id === d.id); const n = $('controles'); n.replaceChildren(); tela.width = d.w || 320; tela.height = d.h || 180; ajusta(); px.clear(); novos.clear(); mouse.clicou = mouse.aperta = false; lento = false; vivo = null;
   const g = tela.getContext('2d', { willReadFrequently: !d.gl }); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
-  try { vivo = d.cria({ g, W: tela.width, H: tela.height, arte, tec: Tec, tecla, mouse, peca, pixels, tela2, cria: cria2, pinta, quadro, ladrilha, heroiLado, heroiCima, texto }); } catch (e) { $('erro').textContent = 'Erro: ' + e.message; console.error(e); return; }
+  try { vivo = d.cria({ g, W: tela.width, H: tela.height, arte, tec: Tec, tecla, mouse, peca, pixels, tela2, cria: cria2, pinta, quadro, ladrilha, heroiLado, heroiCima, texto, chaves, camada, fundo }); } catch (e) { $('erro').textContent = 'Erro: ' + e.message; console.error(e); return; }
   const bot = (t, on, f) => { const b = document.createElement('button'); b.textContent = t; b.dataset.v = 1; b._pinta = () => on && b.setAttribute('aria-pressed', !!on()); b.onclick = () => { f(); recolhe(); b.blur(); }; n.append(b); };
   for (const [t, l, o, k] of vivo.escolhas || []) { const e = document.createElement('label'), s = document.createElement('select'); l.forEach((x, i) => s.append(new Option(x, i))); s.dataset.v = 1; s._pinta = () => s.value = o[k]; s.onchange = () => { o[k] = +s.value; vivo.mudou?.(k); recolhe(); s.blur(); }; e.append(t, s); n.append(e); }
   for (const [t, o, k] of vivo.botoes || []) typeof o === 'function' ? bot(t, null, o) : bot(t, () => o[k], () => { o[k] = !o[k]; vivo.mudou?.(k); });

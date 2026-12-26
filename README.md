@@ -1,4 +1,6 @@
-# GameTests
+# SpritecookAiExamples
+
+Spritecook.ai 2D game techniques
 
 Testes de técnicas para jogos 2D. Arte parada feita no Weasel; animação feita no Blender e gerada em 2D.
 

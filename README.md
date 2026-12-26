@@ -2,6 +2,8 @@
 
 Spritecook.ai 2D game techniques
 
+**Galeria online:** https://brlebtag.github.io/SpritecookAiExamples/
+
 Testes de técnicas para jogos 2D. Arte parada feita no Weasel; animação feita no Blender e gerada em 2D.
 
 - `laboratorio/demo.html`: a galeria, num arquivo só. Abra no navegador.

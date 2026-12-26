@@ -1,0 +1,22 @@
+canvas 64 64 bg=none
+include "tema.weasel"
+art pixel size=4
+let t=floor(rand(v*7+1,1,5)) e=floor(rand(v*7+2,6,9)) d=floor(rand(v*7+3,5,8))
+def m
+  rect o1 6,{t} 5,{15-t} r=2 c=ink
+  rect o2 2,{e-3} 4,6 r=1 c=ink
+  rect o3 3,{e} 4,4 c=ink
+  rect o4 11,{d-3} 4,6 r=1 c=ink
+  rect o5 10,{d} 4,4 c=ink
+  rect c1 7,{t+1} 3,{14-t} c=cacto
+  rect c2 3,{e-2} 2,4 c=cacto
+  rect c3 4,{e+1} 3,2 c=cacto
+  rect c4 12,{d-2} 2,4 c=cactoE
+  rect c5 10,{d+1} 3,2 c=cactoE
+  rect l1 7,{t+1} 1,{14-t} c=cactoC
+  rect l2 3,{e-2} 1,4 c=cactoC
+  rect s1 9,{t+2} 1,{13-t} c=cactoE
+  rect f 8,{t} 1,1 c=flor
+end
+layer a
+use m 0,0 scale=4

@@ -1,0 +1,7 @@
+# Sprites do mapa: 1 unidade = 1 pixel, pé no meio embaixo, luz da esquerda. v = variação (0 a 3).
+palette ink=#2a2438
+palette rocha=#8d8494 rochaC=#b9b0b4 rochaE=#625a72 neve=#f4f7ff neveE=#b4c6e6
+palette folha=#4f9a48 folhaC=#7cc457 folhaE=#2f6b46 pinho=#357a56 pinhoC=#55a066 pinhoE=#20504a
+palette tronco=#7a4a32 troncoC=#a56f45 cacto=#5aa05a cactoC=#8bcb6a cactoE=#37704e flor=#f07a8a
+palette parede=#f0dfb8 paredeE=#c8a888 telha=#d85a48 telhaC=#f08a5c telhaE=#9c3a44 janela=#5a4a68 ouro=#f4c84e
+let v=0

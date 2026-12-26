@@ -1,0 +1,30 @@
+canvas 112 88 bg=none
+include "tema.weasel"
+art pixel size=4
+def casa w=8 h=4 t=4
+  rect o -1,{-h-1} {w+2},{h+2} c=ink
+  shape to c=ink : -2.5,{-h}! {w/2-1.5},{-h-t-1.5}! {w/2+1.5},{-h-t-1.5}! {w+2.5},{-h}! {w+2.5},{-h+1}! -2.5,{-h+1}!
+  rect p 0,{-h} {w},{h} c=parede
+  rect ps {w-2},{-h} 2,{h} c=paredeE
+  shape tt c=telha : -1,{-h}! {w/2-1},{-h-t}! {w/2+1},{-h-t}! {w+1},{-h}!
+  rect tl 0,{-h-1} {w-1},1 c=telhaC
+  rect po {floor(w/2)-1},{-h+1} 2,{h-1} c=janela
+end
+def torre h=11
+  rect o -1,{-h-1} 6,{h+2} c=ink
+  shape to c=ink : -2,{-h}! 2,{-h-6.5}! 6,{-h}! 6,{-h+1}! -2,{-h+1}!
+  rect p 0,{-h} 4,{h} c=parede
+  rect s 3,{-h} 1,{h} c=paredeE
+  shape t c=telha : -1,{-h}! 2,{-h-5}! 5,{-h}!
+  rect j 1,{-h+2} 2,2 c=janela
+end
+let a=floor(rand(v*5+1,0,3)) b=floor(rand(v*5+2,0,3)) tx=floor(rand(v*5+3,8,17))
+def m
+  use casa {3+a},13 w=6 h=3 t=3
+  use casa {18-b},13 w=7 h=3 t=3
+  use torre {tx},16
+  use casa {2+b},20 w=8 h=4 t=4
+  use casa {17-a},21 w=8 h=4 t=4
+end
+layer a
+use m 0,0 scale=4

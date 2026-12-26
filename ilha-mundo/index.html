@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ilha procedural</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#17324a;color:#e9eef0;font:14px/1.45 system-ui,sans-serif;display:flex;justify-content:center}
+main{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:24px;padding:20px;justify-content:center;align-items:flex-start}
+canvas{image-rendering:pixelated;display:block}#mapa{border:3px solid #0e2234}
+aside{flex:0 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
+h1{font-size:20px;margin:0}h2{font-size:14px;margin:0 0 6px;font-weight:600}
+.l{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,input[type=number]{font:inherit;color:inherit;background:#234a68;border:1px solid #3a6688;border-radius:4px;padding:5px 11px}button{cursor:pointer}button:hover{background:#2f5c80}
+:focus-visible{outline:2px solid #f4c84e;outline-offset:2px}button[aria-pressed=true]{background:#f4c84e;border-color:#f4c84e;color:#2a2438}
+input[type=number]{width:96px}label.a{display:grid;grid-template-columns:104px 1fr 44px;gap:8px;align-items:center}input[type=range]{width:100%;min-width:0;accent-color:#f4c84e}output{text-align:right;font-variant-numeric:tabular-nums}
+#bio{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px}#bio span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c)}
+#fila{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#fila button{padding:0;border:2px solid #0e2234;border-radius:0;font-size:12px}#fila canvas{width:100%}#fila [aria-current=true]{border-color:#f4c84e}
+p{margin:0;color:#a9c0cf}
+</style></head><body><main><canvas id="mapa" aria-label="Mapa da ilha"></canvas>
+<aside><h1>Ilha procedural</h1>
+<div class="l"><button id="ant" aria-label="Semente anterior">←</button><input id="sem" type="number" min="0" max="999999999" aria-label="Semente"><button id="prox" aria-label="Próxima semente">→</button><button id="nova">Sortear</button></div>
+<div class="l" id="vistas"></div>
+<div><h2>Terreno</h2><div id="bio"></div></div>
+<div id="aj"><h2>Ajustes</h2></div>
+<div><h2>Próximas sementes</h2><div id="fila"></div></div>
+<p>Espaço: nova ilha · 1 altura · 2 chuva · 3 mapa · T: bordas</p></aside></main>
+<script src="arte.js"></script><script src="mundo.js"></script><script src="desenho.js"></script></body></html>

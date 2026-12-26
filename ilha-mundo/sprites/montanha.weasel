@@ -1,0 +1,12 @@
+canvas 112 96 bg=none
+include "tema.weasel"
+art pixel size=4
+let px=rand(v*9+1,11,17) py=rand(v*9+2,2,6) ax=rand(v*9+3,5,8) ay=rand(v*9+4,9,14) bx=rand(v*9+5,20,23) by=rand(v*9+6,9,14)
+def m
+  shape fora c=rocha ink=1 : 1,23! 3,18! {ax},{ay}! {(ax+px)/2+0.5},{ay-1}! {px},{py}! {(bx+px)/2},{by-2}! {bx},{by}! 25,18! 27,23!
+  shape luz c=rochaC : 2,23! 4,18! {ax+0.5},{ay+1}! {(ax+px)/2+0.5},{ay}! {px},{py+1}! {px-1},{py+7}! {px-4},{py+10}! {px-3},{py+14}! {px-7},23!
+  shape som c=rochaE : 26,23! 24,18! {bx},{by+1}! {bx-2},{by+6}! {bx-5},{by+9}! {bx-4},23!
+  shape som2 c=rochaE : {px+1},{py+2}! {px+3},{py+6}! {px+2},{py+10}! {px+4},{py+14}! {px+1},{py+12}! {px},{py+7}!
+end
+layer a
+use m 0,0 scale=4

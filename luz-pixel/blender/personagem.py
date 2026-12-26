@@ -58,8 +58,8 @@ def T(x, y, z): return Matrix.Translation((x, y, z))
 def R(g, eixo): return Matrix.Rotation(math.radians(g), 4, eixo)
 def S(x, y, z): return Matrix.Diagonal((x, y, z, 1))
 
-def heroi(raiz, anda, f):
-    """Olha para -y. f: fase de 0 a 1. Devolve a posição da lanterna no mundo."""
+def heroi(raiz, anda, f, lanterna=True):
+    """Olha para -y. f: fase de 0 a 1. Devolve a posição da lanterna no mundo (ou None, com as mãos livres)."""
     s, c = math.sin(2*math.pi*f), math.cos(2*math.pi*f)
     s2 = math.sin(4*math.pi*f)
     col = bpy.context.collection
@@ -114,9 +114,10 @@ def heroi(raiz, anda, f):
     o = corpo @ T(8.4, 0, 33) @ R(-28*s if anda else -4, 'X') @ R(-10, 'Y')
     tubo(o, (0, 0, 0), (0, 0, -8), 3.1, 2.7, 'tunica'); o = o @ T(0, 0, -8) @ R(-22, 'X')
     tubo(o, (0, 0, 0), (0, 0, -5.5), 2.7, 2.5, 'cinto'); bola(o @ T(0, 0, -7.6), 2.7, 'pele')
-    b = corpo @ T(-8.4, 0, 33) @ R(18, 'Y') @ R(-58 + 5*s, 'X')
-    tubo(b, (0, 0, 0), (0, 0, -8), 3.1, 2.7, 'tunica'); b = b @ T(0, 0, -8) @ R(-34, 'X')
+    b = corpo @ T(-8.4, 0, 33) @ (R(18, 'Y') @ R(-58 + 5*s, 'X') if lanterna else R(28*s if anda else -4, 'X') @ R(10, 'Y'))
+    tubo(b, (0, 0, 0), (0, 0, -8), 3.1, 2.7, 'tunica'); b = b @ T(0, 0, -8) @ R(-34 if lanterna else -22, 'X')
     tubo(b, (0, 0, 0), (0, 0, -6), 2.7, 2.5, 'cinto'); bola(b @ T(0, 0, -8), 2.7, 'pele')
+    if not lanterna: return None
     mao = (b @ T(0, 0, -8)).translation
     l = Matrix.Translation(mao) @ R((9 if anda else 4) * math.sin(2*math.pi*f - .8), 'X')
     tubo(l, (0, 0, 0), (0, 0, -3), .7, .7, 'metal')

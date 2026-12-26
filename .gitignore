@@ -1,0 +1,5 @@
+*.blend1
+*.blend2
+.weasel-cache/
+node_modules/
+__pycache__/

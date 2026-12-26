@@ -1,0 +1,29 @@
+canvas 256 336 bg=none
+include "tema.weasel"
+art pixel size=4
+def t
+  shape o c=ink : 26,83! 29,70! 28,48! 38,48! 37,70! 41,83!
+  shape a c=mad : 28,82! 30.5,70! 30,48! 36,48! 35.5,70! 39,82!
+  shape b c=madC : 28,82! 30.5,70! 30,48! 32,48! 32,70! 31,82!
+  ellipse o1 18,38 18,16 c=ink
+  ellipse o2 46,38 18,16 c=ink
+  ellipse o3 32,22 22,21 c=ink
+  ellipse o4 32,44 20,13 c=ink
+  ellipse e1 18,38 17,15 c=folhaE
+  ellipse e2 46,38 17,15 c=folhaE
+  ellipse e3 32,22 21,20 c=folhaE
+  ellipse e4 32,44 19,12 c=folhaE
+  ellipse f1 17,35 14,11 c=folha
+  ellipse f2 45,35 13,10 c=folha
+  ellipse f3 30,19 18,15 c=folha
+  ellipse f4 31,42 11,6 c=folha
+  ellipse g1 14,31 7,5 c=folhaC
+  ellipse g2 26,12 10,7 c=folhaC
+  ellipse g3 43,30 6,4 c=folhaC
+  repeat i 0..15
+    rect {8+floor(rand(i)*46)},{12+floor(rand(i+20)*36)} 3,1 c=folhaE
+    rect {8+floor(rand(i+60)*40)},{10+floor(rand(i+80)*30)} 2,1 c=folhaC
+  end
+end
+layer a
+use t 0,0 scale=4

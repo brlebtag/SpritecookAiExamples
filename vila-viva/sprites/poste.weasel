@@ -1,0 +1,22 @@
+# 30x72: o poste em x=22, o gancho em 9,10
+canvas 120 288 bg=none
+include "tema.weasel"
+art pixel size=4
+def p
+  rect o 19,3 7,69 c=ink
+  rect o2 6,5 16,5 c=ink
+  rect o3 16,66 13,6 c=ink
+  rect o4 18,1 9,4 c=ink
+  shape m c=ink : 12,9! 20,18! 20,14! 16,9!
+  rect a 20,4 5,66 c=mad
+  rect b 20,4 2,66 c=madC
+  rect c 24,4 1,66 c=madE
+  rect d 7,6 14,3 c=mad
+  rect e 7,6 14,1 c=madC
+  rect f 17,67 11,4 c=pedra
+  rect g 17,67 11,1 c=pedraC
+  rect h 19,2 7,2 c=madC
+  rect i 8,9 2,2 c=ferro
+end
+layer a
+use p 0,0 scale=4

@@ -1,0 +1,29 @@
+canvas 1280 720 bg=none
+include "tema.weasel"
+art pixel size=4
+def chao
+  rect g 0,0 320,180 c=grama
+  repeat i 0..70
+    rect {floor(rand(i)*318)},{84+floor(rand(i+90)*94)} 1,2 c=gramaE
+    rect {floor(rand(i+200)*318)},{84+floor(rand(i+290)*94)} 2,1 c=gramaC
+  end
+  repeat i 0..41
+    ellipse {i*8+rand(i+400,-2,2)},{109+rand(i+440,-1.5,1.5)} 7,4 c=terraE
+    ellipse {i*8+rand(i+480,-2,2)},{151+rand(i+520,-1.5,1.5)} 7,4 c=gramaE
+    ellipse {i*8+rand(i+480,-2,2)},{150+rand(i+520,-1.5,1.5)} 7,4 c=terra
+  end
+  rect t 0,110 320,40 c=terra
+  repeat i 0..41
+    ellipse {i*8+rand(i+400,-2,2)},{111+rand(i+440,-1.5,1.5)} 7,4 c=terra
+  end
+  repeat i 0..60
+    rect {floor(rand(i+600)*316)},{111+floor(rand(i+660)*38)} {2+floor(rand(i+720)*4)},1 c=terraC
+    rect {floor(rand(i+800)*316)},{111+floor(rand(i+860)*38)} {1+floor(rand(i+920)*2)},1 c=terraE
+  end
+  repeat i 0..11
+    rect {8+floor(rand(i+31)*300)},{160+floor(rand(i+77)*16)} 2,2 c=cal
+    rect {8+floor(rand(i+131)*300)},{160+floor(rand(i+177)*16)} 2,2 c=baga
+  end
+end
+layer a
+use chao 0,0 scale=4

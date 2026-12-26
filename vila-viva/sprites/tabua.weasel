@@ -1,0 +1,22 @@
+# 34x20: a tábua da placa (as tiras e a barra o jogo desenha)
+canvas 136 80 bg=none
+include "tema.weasel"
+art pixel size=4
+def t
+  rect o 0,0 34,20 r=2 c=ink
+  rect a 1,1 32,18 r=1 c=mad
+  rect b 1,1 32,2 c=madC
+  rect c 1,17 32,2 c=madE
+  rect d 3,9 28,1 c=madE
+  rect k1 12,5 9,11 c=ink
+  rect k2 20,7 5,7 c=ink
+  rect k3 13,7 7,8 c=ouro
+  rect k4 13,6 7,3 c=cal
+  rect k5 14,10 1,4 c=ouroE
+  rect k6 17,10 1,4 c=ouroE
+  rect k7 20,8 3,1 c=ouro
+  rect k8 22,9 2,3 c=ouro
+  rect k9 20,12 3,1 c=ouro
+end
+layer a
+use t 0,0 scale=4

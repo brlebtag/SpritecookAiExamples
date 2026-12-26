@@ -1,0 +1,7 @@
+# Vila: 1 unidade = 1 pixel. Luz da esquerda. As cores são de dia; o jogo escurece para o fim da tarde.
+palette ink=#2a2438
+palette grama=#83b858 gramaC=#a5d06a gramaE=#5f9a4c terra=#d2a873 terraC=#e6c48f terraE=#ab7f57
+palette folha=#4f9a48 folhaC=#83c85a folhaE=#2f6b46 baga=#e0506a
+palette mad=#a06a42 madC=#c89058 madE=#6e4632 pedra=#9a94a4 pedraC=#c0bac4 pedraE=#6c667c
+palette cal=#f0e2c0 calE=#cdb394 telha=#c9524a telhaC=#e8785a telhaE=#8f3648 telhaB=#5a78a8 telhaBC=#7c9cc8 telhaBE=#3f5480
+palette vidro=#ffd878 aceso=#ffd878 acesoC=#fff2b8 ouro=#f4c84e ouroE=#c08a34 ferro=#4a4658 ferroC=#7a7690

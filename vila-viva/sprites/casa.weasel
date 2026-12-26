@@ -1,0 +1,52 @@
+# 100x98, o pé na linha 97. variant azul: o outro telhado
+canvas 400 392 bg=none
+include "tema.weasel"
+art pixel size=4
+def janela
+  rect o -1,-1 14,14 c=ink
+  rect m 0,0 12,12 c=madC
+  rect v 1,1 10,10 c=vidro
+  rect c 5,1 2,10 c=madC
+  rect h 1,5 10,2 c=madC
+  rect p -2,12 16,3 c=ink
+  rect p2 -1,12 14,2 c=mad
+end
+def casa
+  rect o 7,40 86,58 c=ink
+  rect pa 8,40 84,57 c=cal
+  rect pe 80,40 12,57 c=calE
+  rect so 8,46 84,3 c=calE
+  rect ba 8,88 84,9 c=pedra
+  repeat i 0..9
+    rect {8+i*8},{88+(i-2*floor(i/2))*4} 7,3 c=pedraC
+    rect {8+i*8},{95-(i-2*floor(i/2))*3} 7,2 c=pedraE
+  end
+  rect v1 8,46 4,42 c=mad
+  rect v2 88,46 4,42 c=madE
+  rect v3 34,46 4,51 c=mad
+  rect v4 62,46 4,51 c=mad
+  rect v5 8,84 84,4 c=mad
+  rect po 38,60 24,37 c=ink
+  rect p1 40,62 20,35 c=madE
+  rect p2 41,63 5,34 c=mad
+  rect p3 47,63 6,34 c=mad
+  rect p4 54,63 5,34 c=mad
+  rect p5 40,68 20,2 c=ferro
+  rect p6 40,86 20,2 c=ferro
+  rect p7 55,78 2,3 c=ouro
+  use janela 17,60
+  use janela 71,60
+  shape to c=ink : 13,3! 87,3! 100,45! 100,48! 0,48! 0,45!
+  shape te c=telha : 14,4! 86,4! 98.5,45! 1.5,45!
+  repeat l 0..5
+    rect {13-l*2.1},{9+l*7} {74+l*4.2},1 c=telhaE
+    repeat k 0..12 if={k*7+(l-2*floor(l/2))*3<72+l*4}
+      rect {13-l*2.1+k*7+(l-2*floor(l/2))*3},{4+l*7} 1,5 c=telhaE
+    end
+  end
+  shape tl c=telhaC : 14,4! 86,4! 86.6,6! 13.4,6!
+  shape tb c=telhaE : 1.5,45! 98.5,45! 99,47! 1,47!
+end
+layer a
+use casa 0,0 scale=4
+variant azul telha=telhaB telhaC=telhaBC telhaE=telhaBE

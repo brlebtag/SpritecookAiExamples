@@ -1,0 +1,18 @@
+# 32x34, pendurado em 16,1. pose de -3 a 2, 0,11 rad cada: positivo leva o pé para a direita. A chama fica a 20 px.
+canvas 128 136 bg=none
+include "tema.weasel"
+art pixel size=4
+let pose=0
+def l
+  rect k -0.5,0 1,11 c=ferro
+  shape t c=ink : -2.5,9.5! 2.5,9.5! 6.5,15! -6.5,15!
+  shape t2 c=ferroC : -1.5,11! 1.5,11! 4.5,14! -4.5,14!
+  rect o -5.5,14 11,13 c=ink
+  rect v -4,15.5 8,9.5 c=aceso
+  rect v2 -2,17.5 4,6 c=acesoC
+  rect g -0.5,15 1,10 c=ferro
+  rect b -6.5,25 13,3 c=ink
+  rect b2 -5,25.6 10,1.2 c=ferroC
+end
+layer a
+use l 64,4 scale=4 rot={-pose*0.11*180/pi}

@@ -1,0 +1,20 @@
+canvas 192 88 bg=none
+include "tema.weasel"
+art pixel size=4
+def c
+  rect o1 0,6 48,5 c=ink
+  rect o2 0,14 48,5 c=ink
+  rect a1 0,7 48,3 c=mad
+  rect a2 0,15 48,3 c=mad
+  rect b1 0,7 48,1 c=madC
+  rect b2 0,15 48,1 c=madC
+  repeat i 0..2
+    rect {3+i*16},1 8,21 c=ink
+    rect {4+i*16},2 6,19 c=mad
+    rect {4+i*16},2 2,19 c=madC
+    rect {9+i*16},2 1,19 c=madE
+    rect {4+i*16},2 6,1 c=madC
+  end
+end
+layer a
+use c 0,0 scale=4

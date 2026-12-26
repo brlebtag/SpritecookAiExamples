@@ -1,0 +1,28 @@
+canvas 144 112 bg=none
+include "tema.weasel"
+art pixel size=4
+def a
+  ellipse o1 10,18 10,9.5 c=ink
+  ellipse o2 26,18 10,9.5 c=ink
+  ellipse o3 18,13 12,12.5 c=ink
+  rect o4 4,20 28,8 r=3 c=ink
+  ellipse e1 10,18 9,8.5 c=folhaE
+  ellipse e2 26,18 9,8.5 c=folhaE
+  ellipse e3 18,13 11,11.5 c=folhaE
+  rect e4 5,20 26,7 r=3 c=folhaE
+  ellipse b1 9.5,16.5 7.5,6.5 c=folha
+  ellipse b2 25,16.5 7,6 c=folha
+  ellipse b3 17,11 9.5,9 c=folha
+  ellipse c1 8,14 4,3 c=folhaC
+  ellipse c2 14.5,7.5 5.5,4 c=folhaC
+  ellipse c3 24,13.5 3.5,2 c=folhaC
+  rect d1 20,15 3,1 c=folhaE
+  rect d2 13,19 3,1 c=folhaE
+  rect d3 11,11 2,1 c=folha
+  rect f1 21,9 2,2 c=baga
+  rect f2 8,20 2,2 c=baga
+  rect f3 27,20 2,2 c=baga
+  rect f4 16,16 2,2 c=baga
+end
+layer a
+use a 0,0 scale=4

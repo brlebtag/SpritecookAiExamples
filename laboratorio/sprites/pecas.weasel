@@ -1,0 +1,410 @@
+# Atlas do laboratório: 512x272 px, desenhado a 4x. As posições estão em lib da galeria (demos/arte.js).
+canvas 2048 1088 bg=none
+include "vila/tema.weasel"
+palette noite=#1c1a2e roxo=#5a4a7a lilas=#8a78b0 lama=#5a4438 musgo=#6a8a4a gelo=#dff1ff azul=#4a7ac8 azulC=#8ab4f0 azulE=#2c4a86 branco=#f8f4ec sangue=#b83244 aco=#c0c8d8 acoE=#7c86a0 acoC=#f0f4fc pele=#e0a070
+art pixel size=4
+def topo
+  rect a 0,0 16,16 c=terra
+  rect b 0,0 16,5 c=grama
+  rect c 0,0 16,1 c=gramaC
+  rect d 0,5 3,2 c=gramaE
+  rect e 5,5 2,1 c=gramaE
+  rect f 9,5 4,2 c=gramaE
+  rect g 3,9 4,2 c=terraE
+  rect h 11,12 3,2 c=terraE
+  rect i 9,9 2,1 c=terraC
+end
+def terra
+  rect a 0,0 16,16 c=terra
+  rect b 2,3 4,2 c=terraE
+  rect c 10,8 4,2 c=terraE
+  rect d 4,12 3,1 c=terraC
+  rect e 11,2 2,1 c=terraC
+end
+def tijolo
+  rect a 0,0 16,16 c=pedraE
+  rect b 0,0 7,7 c=pedra
+  rect c 8,0 8,7 c=pedra
+  rect d 0,8 3,7 c=pedra
+  rect e 4,8 8,7 c=pedra
+  rect f 13,8 3,7 c=pedra
+  rect g 0,0 7,1 c=pedraC
+  rect h 8,0 8,1 c=pedraC
+  rect i 4,8 8,1 c=pedraC
+end
+def racha
+  rect a 0,0 16,16 c=ink
+  rect b 1,1 14,13 c=terraC
+  rect c 1,10 14,4 c=terra
+  rect d 5,1 1,5 c=terraE
+  rect e 6,5 3,1 c=terraE
+  rect f 9,6 1,5 c=terraE
+  rect g 12,2 1,3 c=terraE
+end
+def ponte
+  rect a 0,0 32,6 c=ink
+  rect b 0,1 32,3 c=mad
+  rect c 0,1 32,1 c=madC
+  rect d 7,1 1,4 c=madE
+  rect e 15,1 1,4 c=madE
+  rect f 23,1 1,4 c=madE
+  rect g 31,1 1,4 c=madE
+end
+def piso
+  rect a 0,0 16,16 c=roxo
+  rect b 1,1 14,14 c=#6a5a8c
+  rect c 2,2 6,1 c=#7a6a9c
+  rect d 10,11 3,1 c=roxo
+end
+def murot
+  rect a 0,0 16,16 c=#3a3452
+  rect b 1,1 14,14 c=#46405f
+end
+def muro
+  rect a 0,0 16,16 c=#2c2640
+  rect b 0,1 7,6 c=lilas
+  rect c 8,1 8,6 c=lilas
+  rect d 0,8 3,6 c=lilas
+  rect e 4,8 8,6 c=lilas
+  rect f 13,8 3,6 c=lilas
+  rect g 0,1 7,1 c=#aa98cc
+  rect h 8,1 8,1 c=#aa98cc
+end
+def caixote
+  rect a 0,0 20,20 c=ink
+  rect b 1,1 18,18 c=mad
+  rect c 3,3 14,14 c=madC
+  shape d c=madE : 3,14! 14,3! 17,3! 17,6! 6,17! 3,17!
+  rect e 1,1 18,1 c=madC
+end
+def vaso
+  ellipse a 10,14 9.6,9.6 c=ink
+  rect b 4,0 12,7 c=ink
+  ellipse c 10,14 8.6,8.6 c=#c8683c
+  rect d 5,1 10,3 c=#e08a54
+  rect e 7,4 6,3 c=#a84e30
+  rect f 2,12 16,2 c=#f0c878
+  ellipse g 6.5,11 2,3 c=#eea070
+end
+def barril
+  ellipse a 10,12 9.8,13 c=ink
+  ellipse b 10,12 8.8,11.6 c=mad
+  rect c 6,1 2,22 c=madC
+  rect d 13,1 1,22 c=madE
+  rect e 2,6 16,2 c=ferro
+  rect f 2,16 16,2 c=ferro
+end
+def rocha
+  shape a c=ink : 1,15 3,6 9,1 17,2 22,9 23,15 20,17! 3,17!
+  shape b c=pedra : 2,15 4,7 9,2 17,3 21,9 22,15 19,16! 4,16!
+  shape c c=pedraC : 5,8 9,3 15,4 11,8
+  shape d c=pedraE : 14,16! 17,10 21,10 22,15 19,16!
+end
+def pocaoA
+  rect a 11,0 10,8 c=mad
+  rect b 12,1 4,6 c=madC
+  rect c 9,7 14,4 c=ink
+  rect d 10,8 12,2 c=aco
+  rect e 10,10 12,8 c=ink
+  ellipse f 16,31 14,14.5 c=ink
+  ellipse g 16,31 13,13.5 c=aco
+  rect h 11,10 10,9 c=aco
+  ellipse i 16,31 12,12.5 c=noite
+  rect j 12,11 8,10 c=noite
+  ellipse k 9,27 1.4,3.6 c=acoC
+end
+def pocaoB
+  rect a 11,0 10,7 c=mad
+  rect b 12,1 4,5 c=madC
+  rect c 9,6 14,4 c=ink
+  rect d 10,7 12,2 c=aco
+  shape e c=ink : 11,10! 21,10! 21,18! 31,43! 29,46! 3,46! 1,43! 11,18!
+  shape f c=aco : 12,10! 20,10! 20,18! 30,43! 28,45! 4,45! 2,43! 12,18!
+  shape g c=noite : 13,11! 19,11! 19,18! 29,43! 28,44! 4,44! 3,43! 13,18!
+  rect h 9,33 1,6 c=acoC
+end
+def pocaoC
+  rect a 10,0 12,7 c=mad
+  rect b 11,1 5,5 c=madC
+  rect c 8,6 16,4 c=ink
+  rect d 9,7 14,2 c=aco
+  rect e 4,10 24,36 r=4 c=ink
+  rect f 5,11 22,34 r=3 c=aco
+  rect g 6,12 20,32 r=2 c=noite
+  rect h 8,16 1,10 c=acoC
+end
+def moldura
+  rect a 0,0 96,96 r=3 c=ink
+  rect b 1,1 94,94 r=2 c=madC
+  rect c 2,2 93,93 c=madE
+  rect d 2,2 91,91 c=mad
+  rect e 6,6 84,84 c=ink
+  rect f 7,7 82,82 c=ouroE
+  rect g 8,8 80,80 c=ink
+  rect h 9,9 78,78 c=#2e2840
+  repeat i 0..3
+    rect {21+i*16},3 2,2 c=ouro
+    rect {21+i*16},92 2,2 c=ouroE
+    rect 3,{21+i*16} 2,2 c=ouro
+    rect 92,{21+i*16} 2,2 c=ouroE
+  end
+  rect k1 0,0 14,14 r=3 c=ink
+  rect k2 82,0 14,14 r=3 c=ink
+  rect k3 0,82 14,14 r=3 c=ink
+  rect k4 82,82 14,14 r=3 c=ink
+  rect l1 1,1 12,12 r=2 c=ouro
+  rect l2 83,1 12,12 r=2 c=ouro
+  rect l3 1,83 12,12 r=2 c=ouro
+  rect l4 83,83 12,12 r=2 c=ouro
+  rect m1 4,4 6,6 c=ouroE
+  rect m2 86,4 6,6 c=ouroE
+  rect m3 4,86 6,6 c=ouroE
+  rect m4 86,86 6,6 c=ouroE
+  rect n1 5,5 3,3 c=sangue
+  rect n2 87,5 3,3 c=sangue
+  rect n3 5,87 3,3 c=sangue
+  rect n4 87,87 3,3 c=sangue
+end
+def titulo
+  rect a 0,0 64,18 r=3 c=ink
+  rect b 1,1 62,16 r=2 c=ouro
+  rect c 2,3 60,14 c=ouroE
+  rect d 3,3 58,12 c=madE
+end
+def botao
+  rect a 0,0 80,20 r=3 c=ink
+  rect b 1,1 78,17 r=2 c=grama
+  rect c 2,1 76,2 c=gramaC
+  rect d 1,14 78,4 c=gramaE
+end
+def espada
+  shape a c=ink : 24,1! 31,1! 31,8! 14,25! 7,18!
+  shape b c=aco : 25,2! 30,2! 30,7! 14,23! 9,18!
+  shape c c=acoC : 25,2! 28,2! 11,19! 9,18!
+  shape d c=ink : 4,17! 8,14! 18,24! 15,28!
+  shape e c=ouro : 6,17! 8,16! 16,24! 15,26!
+  shape f c=ink : 2,26! 8,20! 12,24! 6,30!
+  shape g c=mad : 3,26! 8,22! 10,24! 6,28!
+end
+def frasco
+  rect a 12,2 8,7 c=ink
+  rect b 13,3 6,4 c=madC
+  ellipse c 16,19 11,11 c=ink
+  ellipse d 16,19 10,10 c=sangue
+  ellipse e 16,16 8,5 c=#e85a68
+  ellipse f 12,15 2,3 c=branco
+end
+def escudo
+  shape a c=ink : 4,3! 16,1! 28,3! 28,16 16,31 4,16
+  shape b c=azul : 5,4! 16,2! 27,4! 27,16 16,29 5,16
+  shape c c=azulE : 16,2! 27,4! 27,16 16,29!
+  rect d 14,4 4,22 c=ouro
+  rect e 6,10 20,4 c=ouro
+end
+def moeda
+  ellipse a 16,16 13,14 c=ink
+  ellipse b 16,16 12,13 c=ouroE
+  ellipse c 15,15 11,12 c=ouro
+  ellipse d 16,16 7,8 c=ouroE
+  rect e 14,10 4,12 c=acesoC
+end
+def anel
+  ellipse a 16,20 11,11 c=ink
+  ellipse b 16,20 10,10 c=ouro
+  ellipse c 16,21 7,7 c=ink
+  ellipse c2 16,21 6,6 c=#1c2a22
+  shape d c=ink : 9,6! 13,1! 19,1! 23,6! 16,14!
+  shape e c=#6cbf4a : 11,6! 14,2! 18,2! 21,6! 16,12!
+  shape f c=gramaC : 11,6! 14,2! 16,2! 15,7!
+end
+def maca
+  ellipse a 12,19 9,11 c=ink
+  ellipse b 20,19 9,11 c=ink
+  ellipse c 12,19 8,10 c=sangue
+  ellipse d 20,19 8,10 c=sangue
+  ellipse e 10,15 3,4 c=#e85a68
+  rect f 15,3 3,8 c=ink
+  ellipse g 21,6 5,3 c=ink
+  ellipse h 21,6 4,2 c=grama
+end
+def livro
+  rect a 4,3 24,27 r=2 c=ink
+  rect b 5,4 21,22 c=roxo
+  rect c 5,4 4,25 c=#3a2c5c
+  rect d 8,26 19,3 c=branco
+  rect e 13,9 9,9 c=ouro
+  rect f 15,11 5,5 c=azulC
+end
+def coroa
+  shape a c=ink : 2,8! 8,14! 11,4! 16,2! 21,4! 24,14! 30,8! 28,28! 4,28!
+  shape b c=ouro : 4,11! 9,17! 13,6! 16,4! 19,6! 23,17! 28,11! 26,26! 6,26!
+  rect c 6,22 20,4 c=ouroE
+  rect d 14,19 4,4 c=sangue
+  rect e 8,20 3,3 c=azulC
+  rect f 21,20 3,3 c=azulC
+end
+def tufoA
+  shape a c=gramaE : 0,18! 1,8! 3,3! 5,9! 7,1! 9,8! 12,2! 13,9! 15,6! 16,18!
+  shape b c=grama : 1,18! 2,9! 3,5! 5,11! 7,3! 8,10! 11,5! 12,11! 14,9! 14,18!
+  shape c c=gramaC : 2,12! 3,5! 4,12!
+  shape d c=gramaC : 6,11! 7,3! 8,12!
+end
+def tufoB
+  shape a c=gramaE : 0,18! 2,5! 4,10! 5,2! 8,9! 10,1! 11,10! 14,4! 16,18!
+  shape b c=grama : 1,18! 2,8! 4,12! 6,4! 8,12! 10,3! 11,12! 14,7! 15,18!
+  shape c c=gramaC : 9,10! 10,3! 11,11!
+end
+def pinheiro
+  rect a 17,52 6,12 c=ink
+  rect b 18,52 4,11 c=madE
+  rect c 18,52 2,11 c=mad
+  shape d c=ink : 20,0! 30,18! 25,18! 35,36! 30,36! 40,56! 0,56! 10,36! 5,36! 15,18! 10,18!
+  shape e c=folhaE : 20,2! 28,17! 23,17! 33,35! 28,35! 38,55! 2,55! 12,35! 7,35! 17,17! 12,17!
+  shape f c=folha : 19,4! 21,14! 14,16! 20,18! 18,30! 9,34! 17,37! 15,50! 4,54! 12,34! 8,34! 17,17! 13,16!
+  rect g 12,45 5,2 c=folhaC
+  rect h 13,27 4,2 c=folhaC
+  rect i 17,11 2,3 c=folhaC
+end
+def aranha
+  ellipse a 14,14 13.5,12.5 c=ink
+  ellipse b 14,14 12.5,11.5 c=roxo
+  ellipse c 11,9 8,5 c=lilas
+  ellipse d 32,15 9.5,8.5 c=ink
+  ellipse e 32,15 8.5,7.5 c=roxo
+  ellipse f 31,12 5,3 c=lilas
+  rect g 35,12 3,4 c=aceso
+  rect h 31,13 2,3 c=aceso
+  rect i 36,20 2,4 c=branco
+  rect j 10,16 6,2 c=sangue
+  rect k 11,20 4,2 c=sangue
+end
+def colcha
+  rect a 0,0 24,24 c=sangue
+  repeat i 0..1
+    repeat j 0..3
+      rect {i*12+(j%2)*6},{j*6} 6,6 c=branco
+    end
+  end
+  rect b 0,0 24,1 c=ouro
+  rect c 0,23 24,1 c=ouro
+end
+def camisa
+  shape a c=azul : 6,0! 18,0! 24,5! 21,11! 18,9! 18,24! 6,24! 6,9! 3,11! 0,5!
+  rect b 10,0 4,3 c=azulE
+  rect c 6,20 12,2 c=azulC
+  rect d 11,5 2,15 c=azulC
+end
+def cabeca
+  rect a 2,2 24,24 r=8 c=ink
+  rect b 3,3 22,22 r=7 c=aco
+  rect c 5,4 9,18 r=4 c=acoC
+  rect d 14,12 12,4 c=ink
+  rect e 17,13 2,2 c=azulC
+  rect f 12,22 10,4 c=acoE
+  shape g c=ink : 2,8! 10,0! 18,0! 12,5!
+  shape h c=sangue : 4,7! 10,1! 16,1! 11,4!
+end
+def peito
+  rect a 0,0 24,30 r=7 c=ink
+  rect b 1,1 22,28 r=6 c=azul
+  rect c 3,2 8,20 r=3 c=azulC
+  rect d 1,20 22,4 c=madE
+  rect e 13,20 5,4 c=ouro
+end
+def bracoS
+  rect a 0,0 11,20 r=5 c=ink
+  rect b 1,1 9,18 r=4 c=aco
+  rect c 2,2 3,14 r=1 c=acoC
+end
+def bracoI
+  rect a 0,0 10,18 r=4 c=ink
+  rect b 1,1 8,16 r=4 c=azul
+  rect c 1,11 8,3 c=ouro
+end
+def mao
+  rect a 0,0 10,10 r=4 c=ink
+  rect b 1,1 8,8 r=3 c=madC
+end
+def coxa
+  rect a 0,0 13,20 r=6 c=ink
+  rect b 1,1 11,18 r=5 c=azulE
+  rect c 2,3 3,12 c=azul
+end
+def canela
+  rect a 1,0 11,19 r=5 c=ink
+  rect b 2,1 9,17 r=4 c=aco
+  rect c 3,2 3,13 c=acoC
+end
+def pe
+  rect a 0,0 18,9 r=4 c=ink
+  rect b 1,1 16,7 r=3 c=madE
+  rect c 2,1 9,2 c=mad
+end
+def lamina
+  rect a 0,0 7,44 c=ink
+  rect b 1,1 5,30 c=aco
+  rect c 1,1 2,30 c=acoC
+  rect d 0,31 7,4 c=ouro
+  rect e 2,35 3,8 c=mad
+end
+def gramado
+  rect a 0,0 64,64 c=grama
+  repeat i 0..70
+    rect {1+floor(rand(i)*61)},{1+floor(rand(i+90)*60)} 1,2 c=gramaE
+    rect {1+floor(rand(i+200)*60)},{1+floor(rand(i+290)*61)} 2,1 c=gramaC
+  end
+end
+def areia
+  rect a 0,0 64,64 c=terra
+  repeat i 0..50
+    rect {1+floor(rand(i+600)*58)},{1+floor(rand(i+660)*61)} {2+floor(rand(i+720)*3)},1 c=terraC
+    rect {1+floor(rand(i+800)*60)},{1+floor(rand(i+860)*61)} 2,1 c=terraE
+  end
+end
+def f
+  use topo 0,0
+  use terra 16,0
+  use tijolo 32,0
+  use racha 48,0
+  use ponte 64,0
+  use piso 96,0
+  use murot 112,0
+  use muro 128,0
+  use caixote 144,0
+  use vaso 168,0
+  use barril 192,0
+  use rocha 216,0
+  use pocaoA 0,28
+  use pocaoB 32,28
+  use pocaoC 64,28
+  use moldura 100,28
+  use titulo 200,28
+  use botao 200,50
+  use espada 0,128
+  use frasco 32,128
+  use escudo 64,128
+  use moeda 96,128
+  use anel 128,128
+  use maca 160,128
+  use livro 192,128
+  use coroa 224,128
+  use tufoA 0,164
+  use tufoB 16,164
+  use pinheiro 40,164
+  use aranha 88,164
+  use colcha 136,164
+  use camisa 164,164
+  use cabeca 300,0
+  use peito 332,0
+  use bracoS 360,0
+  use bracoI 376,0
+  use mao 390,0
+  use coxa 404,0
+  use canela 420,0
+  use pe 436,0
+  use lamina 460,0
+  use gramado 300,60
+  use areia 368,60
+end
+layer a
+use f 0,0 scale=4

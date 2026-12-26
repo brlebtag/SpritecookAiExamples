@@ -1,0 +1,57 @@
+# Camadas do parallax: 5 faixas de 320x180, uma embaixo da outra. Todas emendam da direita para a esquerda.
+canvas 1280 3600 bg=none
+include "vila/tema.weasel"
+palette c1=#5a8ad0 c2=#78a8e0 c3=#98c4ec c4=#bcdcf0 c5=#dcecee c6=#f4ecd8 nuv=#ffffff nuvE=#d4e4f4
+palette pk=#6a6488 pkC=#a09abc pkE=#4a4468 neve=#f4f4fc sr=#4a6a78 srC=#6a8c94 srE=#34505e col=#4a8a4a colC=#74b054 colE=#346a44
+art pixel size=4
+def nuvem
+  ellipse a 14,12 13,7 c=nuv
+  ellipse b 28,9 13,9 c=nuv
+  ellipse c 42,13 12,6 c=nuv
+  rect d 8,14 40,5 r=2 c=nuv
+  rect e 10,17 36,2 r=1 c=nuvE
+end
+def pico
+  shape a c=pk : 0,180! 40,20! 48,10! 58,24! 100,180!
+  shape b c=pkE : 48,10! 58,24! 100,180! 54,180! 60,110! 50,60!
+  shape c c=neve : 34,44! 40,20! 48,10! 58,24! 64,48! 58,42! 53,52! 47,40! 41,52!
+  shape d c=pkC : 20,100! 32,62! 36,70! 28,110!
+end
+def folha
+  rect a 0,0 320,30 c=c1
+  rect b 0,30 320,26 c=c2
+  rect c 0,56 320,26 c=c3
+  rect d 0,82 320,26 c=c4
+  rect e 0,108 320,24 c=c5
+  rect f 0,132 320,48 c=c6
+  ellipse sol 236,40 13,13 c=#fff6d0
+  use nuvem 30,214
+  use nuvem 180,228
+  use nuvem 104,250 scale=0.6
+  use nuvem 262,210 scale=0.6
+  use pico -20,414
+  use pico 60,430
+  use pico 150,404
+  use pico 226,426
+  use pico 300,414
+  repeat i 0..21
+    ellipse {(i%21)*16},{662+10*sin(i%20*0.942)+rand(i%20,0,8)} 20,30 c=srE
+  end
+  repeat i 0..21
+    ellipse {(i%21)*16},{666+10*sin(i%20*0.942)+rand(i%20,0,8)} 18,28 c=sr
+  end
+  rect s 0,674 320,46 c=sr
+  repeat i 0..41
+    shape c=srE : {i*8-4},{684+rand(i%40,-3,3)}! {i*8},{664+rand(i%40+50,-6,4)}! {i*8+4},{684+rand(i%40,-3,3)}!
+  end
+  repeat i 0..11
+    ellipse {i*32},{872+8*sin(i%10*1.256)} 30,24 c=colE
+  end
+  repeat i 0..11
+    ellipse {i*32},{875+8*sin(i%10*1.256)} 28,23 c=col
+    ellipse {i*32-6},{862+8*sin(i%10*1.256)} 11,4 c=colC
+  end
+  rect k 0,876 320,24 c=col
+end
+layer a
+use folha 0,0 scale=4

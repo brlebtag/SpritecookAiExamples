@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Laboratório de técnicas 2D</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#191826;color:#e6e2f0;font:14px/1.45 system-ui,sans-serif;display:grid;grid-template-columns:236px minmax(0,1fr)}
+aside{background:#12111c;overflow:auto;height:100vh;padding:14px 10px 30px}h1{font-size:16px;margin:0 6px 10px}h2{font-size:12px;font-weight:600;color:#8f89a8;margin:14px 6px 4px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 8px}aside button:hover{background:#25233a}aside button[aria-current=true]{background:#ffd878;color:#2a2438}
+main{height:100vh;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#topo{max-width:760px;text-align:center}#topo h3{font-size:18px;margin:0 0 2px}#topo p,#dica{margin:0;color:#aaa4c0}
+canvas{image-rendering:pixelated;display:block;touch-action:none;background:#000;flex:none}
+button,select{font:inherit;color:inherit;border-radius:4px;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;max-width:820px}
+nav button,nav select{background:#2b2942;border:1px solid #494668;padding:5px 11px}nav button:hover{background:#393659}nav button[aria-pressed=true]{background:#ffd878;border-color:#ffd878;color:#2a2438}
+label{display:flex;gap:6px;align-items:center;color:#c8c2dc}input[type=range]{width:110px;accent-color:#ffd878}output{min-width:34px;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #ffd878;outline-offset:1px}#dica{text-align:center;font-size:13px}#erro{color:#ff9a8a}
+@media(max-width:700px){body{display:block;height:auto}aside{height:auto;max-height:30vh;border-bottom:1px solid #35324c}main{height:auto;padding:12px 0}#topo,#dica,nav{padding:0 10px}}
+</style></head><body>
+<aside><h1>Técnicas 2D</h1><div id="lista"></div></aside>
+<main><div id="topo"><h3 id="nome"></h3><p id="texto"></p></div><canvas id="tela"></canvas><nav id="controles"></nav><p id="dica"></p><p id="erro" role="alert"></p></main>
+<!--ARTE-->
+<!--LIB-->
+<script>
+'use strict';
+// Galeria. Cada demonstração chama Lab({id, nome, grupo, w, h, texto, dica, cria}). cria(c) devolve {passo(dt), desenha(), botoes, escolhas, deslizes}.
+// botoes: [nome, objeto, campo] ou [nome, função]; escolhas: [nome, lista, objeto, campo]; deslizes: [nome, min, max, passo, objeto, campo].
+const demos = [], Lab = d => demos.push(d), $ = i => document.getElementById(i), arte = {};
+const GRUPOS = ['Movimento e câmera', 'Combate e interface', 'Luz e sombra', 'Cenário e clima', 'Água e líquidos', 'Seres e física', 'Mapas', 'Giro e 3D falso', 'Arte e imagem'];
+const px = new Set(), novos = new Set(), mouse = { x: 0, y: 0, dentro: false, aperta: false, clicou: false }, SETAS = { arrowleft: 'a', arrowright: 'd', arrowup: 'w', arrowdown: 's' };
+const tecla = { tem: k => px.has(k), nova: k => novos.has(k), eixo: () => ({ x: (px.has('d') || novos.has('d')) - (px.has('a') || novos.has('a')), y: (px.has('s') || novos.has('s')) - (px.has('w') || novos.has('w')) }), alguma: () => px.size > 0 };
+let atual = null, vivo = null, sobra = 0, antes = 0, lento = false; const tela = $('tela');
+const cria2 = (w, h) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; c.g = g; return c; };
+const P = window.P = { // peças do atlas png/pecas.png
+  topo: [0, 0, 16, 16], terra: [16, 0, 16, 16], tijolo: [32, 0, 16, 16], racha: [48, 0, 16, 16], ponte: [64, 0, 32, 6], piso: [96, 0, 16, 16], murot: [112, 0, 16, 16], muro: [128, 0, 16, 16], caixote: [144, 0, 20, 20], vaso: [168, 0, 20, 24], barril: [192, 0, 20, 25], rocha: [216, 0, 24, 17],
+  pocaoA: [0, 28, 32, 48], pocaoB: [32, 28, 32, 48], pocaoC: [64, 28, 32, 48], moldura: [100, 28, 96, 96], titulo: [200, 28, 64, 18], botao: [200, 50, 80, 20], espada: [0, 128, 32, 32], frasco: [32, 128, 32, 32], escudo: [64, 128, 32, 32], moeda: [96, 128, 32, 32], anel: [128, 128, 32, 32], maca: [160, 128, 32, 32], livro: [192, 128, 32, 32], coroa: [224, 128, 32, 32],
+  tufoA: [0, 164, 16, 18], tufoB: [16, 164, 16, 18], pinheiro: [40, 164, 40, 64], aranha: [88, 164, 42, 28], colcha: [136, 164, 24, 24], camisa: [164, 164, 24, 24], cabeca: [300, 0, 28, 28], peito: [332, 0, 24, 30], bracoS: [360, 0, 11, 20], bracoI: [376, 0, 10, 18], mao: [390, 0, 10, 10], coxa: [404, 0, 13, 20], canela: [420, 0, 12, 19], pe: [436, 0, 18, 9], lamina: [460, 0, 7, 44], gramado: [300, 60, 64, 64], areia: [368, 60, 64, 64] };
+const _p = {}, peca = n => _p[n] ??= (() => { const [x, y, w, h] = P[n], c = cria2(w, h); c.g.drawImage(arte.pecas, x, y, w, h, 0, 0, w, h); return c; })();
+const pixels = (im, x = 0, y = 0, w = im.width, h = im.height) => { const c = cria2(w, h); c.g.drawImage(im, x, y, w, h, 0, 0, w, h); return { w, h, d: c.g.getImageData(0, 0, w, h).data }; };
+const tela2 = im => { const c = cria2(im.w, im.h); c.g.putImageData(new ImageData(new Uint8ClampedArray(im.d), im.w, im.h), 0, 0); return c; };
+const pinta = (g, cor, x, y, w = 1, h = 1) => { g.fillStyle = cor; g.fillRect(Math.round(x), Math.round(y), w, h); };
+const quadro = (g, im, cw, ch, c, l, x, y, vira) => { x = Math.round(x); y = Math.round(y); if (vira) { g.save(); g.translate(x + cw, y); g.scale(-1, 1); g.drawImage(im, c * cw, l * ch, cw, ch, 0, 0, cw, ch); g.restore(); } else g.drawImage(im, c * cw, l * ch, cw, ch, x, y, cw, ch); };
+const ladrilha = (g, im, x, y, w, h) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); for (let j = y; j < y + h; j += im.height) for (let i = x; i < x + w; i += im.width) g.drawImage(im, i, j); g.restore(); };
+const heroiLado = (g, x, pe, c, l, vira) => quadro(g, arte.heroi_lado, 48, 40, c, l, x - 24, pe - 38, vira); // x no meio, pe na linha do chão
+const heroiCima = (g, x, y, dir, q) => g.drawImage(arte['vila/heroi'], dir * 48, q * 48, 48, 48, Math.round(x) - 24, Math.round(y) - 36, 48, 48);
+const texto = (g, t, x, y, cor = '#fff', tam = 8, al = 'left') => { g.font = `${tam}px monospace`; g.textAlign = al; g.fillStyle = cor; g.fillText(t, x, y); };
+const recolhe = () => { for (const b of $('controles').querySelectorAll('[data-v]')) b._pinta(); };
+function abre(id) {
+  const d = demos.find(d => d.id === id) || demos[0]; atual = d; $('erro').textContent = ''; $('nome').textContent = d.nome; $('texto').textContent = d.texto || ''; $('dica').textContent = d.dica || ''; history.replaceState?.(null, '', '#' + d.id);
+  for (const b of $('lista').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.id === d.id); const n = $('controles'); n.replaceChildren(); tela.width = d.w || 320; tela.height = d.h || 180; ajusta(); px.clear(); novos.clear(); mouse.clicou = mouse.aperta = false; lento = false; vivo = null;
+  const g = tela.getContext('2d', { willReadFrequently: !d.gl }); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
+  try { vivo = d.cria({ g, W: tela.width, H: tela.height, arte, tec: Tec, tecla, mouse, peca, pixels, tela2, cria: cria2, pinta, quadro, ladrilha, heroiLado, heroiCima, texto }); } catch (e) { $('erro').textContent = 'Erro: ' + e.message; console.error(e); return; }
+  const bot = (t, on, f) => { const b = document.createElement('button'); b.textContent = t; b.dataset.v = 1; b._pinta = () => on && b.setAttribute('aria-pressed', !!on()); b.onclick = () => { f(); recolhe(); b.blur(); }; n.append(b); };
+  for (const [t, l, o, k] of vivo.escolhas || []) { const e = document.createElement('label'), s = document.createElement('select'); l.forEach((x, i) => s.append(new Option(x, i))); s.dataset.v = 1; s._pinta = () => s.value = o[k]; s.onchange = () => { o[k] = +s.value; vivo.mudou?.(k); recolhe(); s.blur(); }; e.append(t, s); n.append(e); }
+  for (const [t, o, k] of vivo.botoes || []) typeof o === 'function' ? bot(t, null, o) : bot(t, () => o[k], () => { o[k] = !o[k]; vivo.mudou?.(k); });
+  for (const [t, a, b, p, o, k] of vivo.deslizes || []) { const e = document.createElement('label'), s = Object.assign(document.createElement('input'), { type: 'range', min: a, max: b, step: p }), v = document.createElement('output'); s.dataset.v = 1; s._pinta = () => { s.value = o[k]; v.textContent = +(+o[k]).toFixed(2); }; s.oninput = () => { o[k] = +s.value; vivo.mudou?.(k); s._pinta(); }; e.append(t, s, v); n.append(e); }
+  if (vivo.passo) bot('Câmera lenta', () => lento, () => lento = !lento); recolhe(); window.vivo = vivo;
+}
+function umPasso(dt = 1 / 60) { vivo.passo?.(dt); novos.clear(); mouse.clicou = false; }
+const ajusta = () => { const f = tela.parentElement, r = devicePixelRatio, L = f.clientWidth - (innerWidth > 700 ? 32 : 0), s = Math.min(L / tela.width, (innerHeight - 190) / tela.height), k = s >= 1 ? Math.floor(s * r) / r : Math.min(1, L / tela.width); tela.style.width = tela.width * k + 'px'; tela.style.height = tela.height * k + 'px'; }; addEventListener('resize', ajusta);
+addEventListener('keydown', e => { if (e.target.matches('input,select') || e.ctrlKey || e.metaKey) return; let k = e.key.toLowerCase(); if (k.startsWith('arrow') || (k === ' ' && !e.target.matches('button'))) e.preventDefault(); k = SETAS[k] || k; if (!px.has(k)) novos.add(k); px.add(k); }); addEventListener('keyup', e => { const k = e.key.toLowerCase(); px.delete(SETAS[k] || k); }); addEventListener('blur', () => { px.clear(); mouse.aperta = false; });
+const onde = e => { const b = tela.getBoundingClientRect(); mouse.x = (e.clientX - b.left) / b.width * tela.width; mouse.y = (e.clientY - b.top) / b.height * tela.height; mouse.dentro = true; };
+tela.onpointermove = onde; tela.onpointerdown = e => { tela.setPointerCapture?.(e.pointerId); onde(e); mouse.aperta = mouse.clicou = true; }; tela.onpointerup = tela.onpointercancel = () => mouse.aperta = false; tela.onpointerleave = () => { if (!mouse.aperta) mouse.dentro = false; };
+</script>
+<!--DEMOS-->
+<script>
+(async () => { await Promise.all(Object.entries(ARTE).map(async ([n, s]) => { const i = new Image(); i.src = s; await i.decode(); arte[n] = i; }));
+  for (const gr of GRUPOS) { const l = demos.filter(d => d.grupo === gr); if (!l.length) continue; $('lista').append(Object.assign(document.createElement('h2'), { textContent: gr })); for (const d of l) { const b = document.createElement('button'); b.textContent = d.nome; b.dataset.id = d.id; b.onclick = () => { abre(d.id); b.blur(); }; $('lista').append(b); } }
+  demos.sort((a, b) => GRUPOS.indexOf(a.grupo) - GRUPOS.indexOf(b.grupo)); abre(location.hash.slice(1)); addEventListener('hashchange', () => { if (location.hash.slice(1) !== atual.id) abre(location.hash.slice(1)); });
+  const laco = t => { requestAnimationFrame(laco); if (!vivo || window.parado) { antes = t; return; } sobra += Math.min(.1, Math.max(0, t - antes) / 1000) * (lento ? .2 : 1); antes = t; try { while (sobra >= 1 / 60) { umPasso(); sobra -= 1 / 60; } vivo.desenha(); } catch (e) { $('erro').textContent = 'Erro: ' + e.message; console.error(e); vivo = null; } }; requestAnimationFrame(laco); window.pronto = true; })();
+</script></body></html>
